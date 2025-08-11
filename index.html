@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Circuitos e Linhas de Transmissão</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a90e2"/>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').then(registration => {
+                console.log('ServiceWorker registration successful');
+            }).catch(err => {
+                console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+    }
+</script>
+</head>
+<body>
+    <header>
+        <h1>Simulador de Circuitos e Linhas de Transmissão</h1>
+        <div class="tabs-container">
+            <button id="tab-schematic" class="tab-button active">Editor de Circuito</button>
+            <button id="tab-tline" class="tab-button">Análise de Linha de Transmissão</button>
+        </div>
+    </header>
+
+    <div id="schematic-workspace" class="workspace">
+        <div class="app-container">
+            <div class="toolbar">
+                <h2>Ferramentas</h2>
+                <button id="tool-R">Resistor (R)</button>
+                <button id="tool-C">Capacitor (C)</button>
+                <button id="tool-L">Indutor (L)</button>
+                <button id="tool-V">Fonte de Tensão (V)</button>
+                <button id="tool-TL">Linha de Transmissão (TL)</button>
+                <button id="tool-Z">Carga (Z)</button>
+                <button id="tool-GND">Terra (GND)</button>
+                <hr>
+                <h2>Ações</h2>
+                <button id="delete-last-comp">Remover Último Comp.</button>
+                <button id="clear-button">Limpar Tudo</button>
+                <hr>
+                <h2>Simulação</h2>
+                <button id="sim-ac" class="sim-button">Simular AC</button>
+                <button id="sim-transient" class="sim-button">Simular Transiente</button>
+                <hr>
+                <p class="hint">Use <b>Ctrl+Z</b> para desfazer a última ação (adicionar fio/componente).</p>
+            </div>
+            <main class="main-content">
+                <canvas id="schematic-canvas"></canvas>
+                <div class="output-area">
+                    <textarea id="netlist-textbox" readonly placeholder="O netlist gerado aparecerá aqui..."></textarea>
+                    <div class="plot-container">
+                        <canvas id="plot-canvas"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="tline-workspace" class="workspace hidden">
+        <div class="app-container">
+            <div class="toolbar">
+                <h2>Parâmetros da Linha</h2>
+                <label for="tl-length">Comprimento (m):</label>
+                <input type="number" id="tl-length" value="10">
+                <label for="tl-char-impedance">Impedância Característica Z₀ (Ω):</label>
+                <input type="number" id="tl-char-impedance" value="50">
+                <label for="tl-prop-velocity">Fator de Velocidade (x c):</label>
+                <input type="number" id="tl-prop-velocity" value="0.7" step="0.1">
+                <hr>
+                <h2>Parâmetros da Fonte</h2>
+                <label for="tl-source-freq">Frequência (MHz):</label>
+                <input type="number" id="tl-source-freq" value="100">
+                <hr>
+                <h2>Parâmetros da Carga</h2>
+                <label for="tl-load-impedance-real">Impedância da Carga Zₗ (Ω):</label>
+                <div class="complex-input">
+                    <input type="number" id="tl-load-impedance-real" value="75">
+                    <span>+ j</span>
+                    <input type="number" id="tl-load-impedance-imag" value="0">
+                </div>
+                <hr>
+                <button id="tl-simulate-button" class="sim-button">Simular</button>
+            </div>
+            <main class="main-content">
+                 <div class="results-grid">
+                    <div class="result-card"><h3>Coef. de Reflexão (Γₗ)</h3><p id="tl-result-gamma">-</p></div>
+                    <div class="result-card"><h3>ROE (VSWR)</h3><p id="tl-result-vswr">-</p></div>
+                    <div class="result-card"><h3>Impedância de Entrada (Zᵢₙ)</h3><p id="tl-result-zin">-</p></div>
+                </div>
+                <div class="plot-area-tl">
+                    <div class="plot-container"><canvas id="voltage-plot-canvas"></canvas></div>
+                    <div class="plot-container"><canvas id="current-plot-canvas"></canvas></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

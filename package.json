@@ -1,0 +1,17 @@
+{
+  "name": "simulador-circuitos",
+  "version": "1.0.0",
+  "description": "Simulador de Circuitos e Linhas de Transmissão",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . SimuladorDeCircuitos --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "keywords": [],
+  "author": "Laura",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^31.0.1",
+    "electron-packager": "^17.1.2"
+  }
+}

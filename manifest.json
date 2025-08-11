@@ -1,0 +1,16 @@
+{
+  "name": "Simulador de Circuitos e LT",
+  "short_name": "Simulador",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f0f0f0",
+  "theme_color": "#4a90e2",
+  "description": "Um simulador de circuitos e linhas de transmissão.",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
